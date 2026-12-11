@@ -1,0 +1,420 @@
+name: pFFA
+version: '${project.version}'
+main: me.pafias.pffa.pFFA
+api-version: 1.17
+softdepend: [ packetevents, PlaceholderAPI, Citizens, TAB, KnockbackSync ]
+author: Pafias
+description: The best FFA plugin!
+commands:
+  ffa:
+    usage: /ffa [subcommand]
+    aliases: [ freeforall ]
+    description: FFA Main Command
+  kill:
+    usage: /kill [player]
+    aliases: [ suicide, die, kys, dead, iwanttodiebecauseimdepressed, kms ]
+    description: Kill command
+  stats:
+    usage: /stats [player]
+    aliases: [ statistics ]
+    description: Stats command
+  spawn:
+    usage: /spawn [player]
+    aliases: [ lobby ]
+    description: Spawn command
+  spectate:
+    usage: /spectate [player]
+    aliases: [ spec ]
+    description: Spectate command
+    permission: ffa.spectate
+  leaderboard:
+    usage: /leaderboard [kills/deaths/killstreak]
+    aliases: [ lb ]
+    description: Leaderboard command
+    permission: ffa.leaderboard
+  compare:
+    usage: /compare <player>
+    description: Compare command
+    permission: ffa.compare
+  trims:
+    usage: /trims [remove | give <player> <trim> | take <player> <trim>]
+    aliases: [ trim ]
+    description: Choose an armor trim
+    permission: ffa.trims
+  tags:
+    usage: /tags [set <id> | none | list | give <player> <id> | take <player> <id>]
+    aliases: [ tag, titles, title ]
+    description: Choose a tag / title
+    permission: ffa.tags
+  ft3:
+    usage: /ft3 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 3 duel
+    permission: ffa.ft10
+  ft5:
+    usage: /ft5 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 5 duel
+    permission: ffa.ft10
+  ft10:
+    usage: /ft10 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 10 duel
+    permission: ffa.ft10
+  ft15:
+    usage: /ft15 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 15 duel
+    permission: ffa.ft10
+  ft20:
+    usage: /ft20 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 20 duel
+    permission: ffa.ft10
+  ft50:
+    usage: /ft50 <player> [kb sync on|off] | accept | deny | leave
+    description: First to 50 duel
+    permission: ffa.ft10
+  guilds:
+    usage: /guilds [help | create <name> <tag> | invite <player> | accept | leave | ...]
+    aliases: [ guild, clan, clans ]
+    description: Guilds (clans)
+    permission: ffa.guilds
+  gc:
+    usage: /gc <message>
+    aliases: [ guildchat, clanchat ]
+    description: Send a message to your guild
+    permission: ffa.guilds
+  animations:
+    usage: /animations [list | select <id> | random | preview <id> | remove | stop | give <player> <id> | take <player> <id>]
+    aliases: [ animation, killanimations, killanimation ]
+    description: Choose a kill animation
+    permission: ffa.animations
+  cases:
+    usage: /cases [open <case> | list | balance | give <player> <case> [amount] | take <player> <case> [amount] | createchest <case> | removechest | admin]
+    aliases: [ case, crate, crates ]
+    description: Open cosmetic cases
+    permission: ffa.cases
+  battlepass:
+    usage: /bp [free | premium | claim | admin]
+    aliases: [ bp, free ]
+    description: Battle pass (rewards for XP)
+    permission: ffa.battlepass
+  rank:
+    usage: /rank [admin]
+    aliases: [ donate, donat, ranks ]
+    description: Donate menu (Discord link)
+  ma:
+    usage: /ma [invite <player> | accept | deny | leave | setspawn]
+    aliases: [ mediaarena ]
+    description: Media arena
+  ca:
+    usage: /ca [invite <player> | accept | deny | leave | setspawn]
+    aliases: [ donatorarena ]
+    description: Donator arena
+  disguise:
+    usage: /disguise [<nickname> | whois <name> | list]
+    aliases: [ nickname ]
+    description: Random nickname and skin. Use it again for another one
+    permission: ffa.disguise
+  undisguise:
+    usage: /undisguise
+    description: Turn the disguise off
+    permission: ffa.disguise
+  settings:
+    usage: /settings
+    aliases: [ preferences, prefs ]
+    description: Open your settings menu
+    permission: ffa.settings
+  cosmetic:
+    usage: /cosmetic
+    aliases: [ cosmetics ]
+    description: Trims, tags and kill animations in one menu
+    permission: ffa.cosmetic
+  settingsadmin:
+    usage: /settingsadmin
+    aliases: [ sadmin ]
+    description: Edit the settings menu and the settings book
+    permission: ffa.settings.admin
+  chatcolor:
+    usage: /chatcolor [color | #hex | bold | italic | reset]
+    aliases: [ chatcolour, mycolor ]
+    description: Choose the colour of your chat messages
+    permission: ffa.chatcolor
+  killsounds:
+    usage: /killsounds [id | list | random | remove | preview <id> | admin]
+    aliases: [ killsound, ks ]
+    description: Choose the sound you hear when you kill somebody (also /kill sounds)
+    permission: ffa.killsounds
+  quests:
+    usage: /quests [claim | admin]
+    aliases: [ quest, missions ]
+    description: Daily and weekly quests that give battle pass XP
+    permission: ffa.quests
+  daily:
+    usage: /daily [admin]
+    aliases: [ dailyreward, login ]
+    description: Daily login rewards with a streak
+    permission: ffa.daily
+  advent:
+    usage: /advent [admin]
+    aliases: [ adventcalendar, calendar ]
+    description: The advent calendar
+    permission: ffa.advent
+  achievements:
+    usage: /achievements [admin]
+    aliases: [ ach, achievement ]
+    description: Achievements that unlock tags and rewards
+    permission: ffa.achievements
+  guildwar:
+    usage: /guildwar [challenge <guild> [minutes] | accept | deny | forfeit | top | admin]
+    aliases: [ gw, guildwars, gwar ]
+    description: Guild versus guild wars and the guild leaderboard
+    permission: ffa.guildwar
+  boards:
+    usage: /boards [admin | create <id> <type> | delete <id> | move <id> | tp <id> | list]
+    aliases: [ board, lbboards ]
+    description: Configurable leaderboard holograms for the spawn
+    permission: ffa.boards.admin
+  rewards:
+    usage: /rewards
+    aliases: [ progress ]
+    description: Quests, login streak, advent, achievements and more in one menu
+    permission: ffa.rewards
+permissions:
+  ffa.disguise:
+    default: op
+    description: Permission to use /disguise and /undisguise
+  ffa.disguise.set:
+    default: op
+    description: Choose the nickname yourself (/disguise <nickname>)
+  ffa.disguise.bypass:
+    default: op
+    description: No limit of nickname changes per hour
+  ffa.disguise.see:
+    default: op
+    description: See the real names of disguised players (no rewriting for you), /disguise whois and /disguise list
+  ffa.disguise.auto:
+    default: false
+    description: Be disguised automatically every time you join
+  ffa.kill.others:
+    description: Permission to use the ffa's kill (sub)command on other players
+    default: op
+    children:
+      ffa.kill: true
+  ffa.kill:
+    description: Permission to use the ffa's kill (sub)command
+    default: true
+  ffa.stats.others:
+    description: Permission to use the ffa's stats subcommand on other players
+    default: true
+    children:
+      ffa.stats: true
+  ffa.stats:
+    description: Permission to use the ffa's stats subcommand
+    default: true
+  ffa.armorstand:
+    description: Permission to use the ffa's armorstand subcommand
+    default: op
+  ffa.editstats:
+    description: Permission to use the ffa's editstats subcommand
+    default: op
+  ffa.kit.others:
+    description: Permission to use the ffa's kit subcommand on other players
+    default: op
+    children:
+      ffa.kit: true
+  ffa.kit:
+    description: Permission to use the ffa's kit subcommand
+    default: op
+  ffa.lobby.others:
+    description: Permission to use the ffa's lobby subcommand on other players
+    default: op
+    children:
+      ffa.lobby: true
+  ffa.lobby:
+    description: Permission to use the ffa's lobby subcommand
+    default: true
+  ffa.savekit:
+    description: Permission to use the ffa's savekit subcommand
+    default: op
+  ffa.savespawn:
+    description: Permission to use the ffa's savespawn subcommand
+    default: op
+  ffa.deletespawn:
+    description: Permission to use the ffa's deletespawn subcommand
+    default: op
+  ffa.setlobby:
+    description: Permission to use the ffa's setlobby subcommand
+    default: op
+  ffa.spawn.others:
+    description: Permission to use the ffa's spawn subcommand on other players
+    default: op
+    children:
+      ffa.spawn: true
+  ffa.spawn:
+    description: Permission to use the ffa's spawn subcommand
+    default: op
+  ffa.settings:
+    description: Permission to access the settings subcommand
+    default: true
+  ffa.cosmetic:
+    description: Permission to use /cosmetic and the cosmetics compass
+    default: true
+  ffa.settings.admin:
+    description: Permission to edit the settings (/settingsadmin)
+    default: op
+  ffa.settings.msg.bypass:
+    description: Can send private messages to players who disabled them
+    default: op
+  ffa.quickrespawn:
+    description: Permission to use the quick respawn feather
+    default: true
+  ffa.spectate:
+    default: true
+    description: Permission to use the spectate command
+  ffa.leaderboard:
+    default: true
+    description: Permission to use the leaderboard command
+  ffa.compare:
+    default: true
+    description: Permission to use the compare command
+  ffa.ft10:
+    default: true
+    description: Permission to use the duel commands (/ft3, /ft5, /ft10, /ft15, /ft20, /ft50)
+  ffa.npc:
+    default: op
+    description: Permission to use the ffa's npc subcommand
+  ffa.portal:
+    default: op
+    description: Permission to use the ffa's portal subcommand (NPC portals to other worlds)
+  ffa.reload:
+    default: op
+    description: Permission to use the ffa's reload subcommand
+  ffa.admin:
+    default: op
+    description: Permission to use admin subcommands (convert)
+  ffa.toggleprotection:
+    default: op
+    description: Permission to use the ffa's toggleprotection subcommand
+  ffa.trims:
+    default: true
+    description: Permission to use /trims (locked trims are shown but cannot be chosen)
+  ffa.trims.admin:
+    default: op
+    description: Permission to give and take armor trims
+  ffa.tags:
+    default: true
+    description: Permission to use /tags (locked tags are shown but cannot be chosen)
+  ffa.tags.admin:
+    default: op
+    description: Permission to create, edit, delete, give and take tags
+  ffa.guilds:
+    default: true
+    description: Permission to use /guilds and /gc
+  ffa.guilds.create:
+    default: true
+    description: Permission to create a guild
+  ffa.guilds.admin:
+    default: op
+    description: Permission to disband guilds / kick players from guilds
+  ffa.guilds.spy:
+    default: op
+    description: See the guild chat of every guild
+  ffa.chatcolor:
+    default: true
+    description: Permission to open /chatcolor (colours themselves must be owned or have ffa.chatcolor.<name>)
+  ffa.chatcolor.admin:
+    default: op
+    description: Permission to give and take chat colours (/chatcolor give|take)
+  ffa.chatcolor.hex:
+    default: op
+    description: Permission to use custom hex colours in /chatcolor
+  ffa.chatcolor.format:
+    default: op
+    description: Permission to use bold / italic in /chatcolor
+  ffa.cases:
+    default: true
+    description: Permission to use /cases and open the cases you own
+  ffa.cases.admin:
+    default: op
+    description: Create, edit and delete cases, and give or take them (/cases give|take|admin|edit)
+  ffa.animations:
+    default: true
+    description: Permission to use /animations (locked animations are shown but cannot be chosen)
+  ffa.animations.admin:
+    default: op
+    description: Delete animations for good (with a confirmation), stop all running animations, no preview cooldown
+  ffa.animations.blocks:
+    default: op
+    description: Use ALL block animations (page 2 of /animations). Operators only by default; give it to donator ranks later. A single one can be given with ffa.animations.<id>
+  ffa.animations.*:
+    default: op
+    description: Use every animation that is listed in animations.permission_required (and every block animation)
+  ffa.donate:
+    default: true
+    description: Permission to use /rank and /donate
+  ffa.ma:
+    default: op
+    description: Permission to go to the media arena and invite players to it
+  ffa.ma.admin:
+    default: op
+    description: Permission to set the media arena spawn
+  ffa.ca:
+    default: op
+    description: Permission to go to the donator arena and invite players to it
+  ffa.ca.admin:
+    default: op
+    description: Permission to set the donator arena spawn
+  ffa.battlepass:
+    default: true
+    description: Permission to use /bp, /battlepass and /free
+  ffa.battlepass.premium:
+    default: op
+    description: Access to the PREMIUM page of the battle pass (give it to donators)
+  ffa.battlepass.admin:
+    default: op
+    description: Battle pass admin panel (/bp admin)
+  ffa.killsounds:
+    default: true
+    description: Permission to use /killsounds (locked sounds are shown but cannot be chosen)
+  ffa.killsounds.admin:
+    default: op
+    description: Kill sound admin panel, /killsounds give|take
+  ffa.killsounds.all:
+    default: op
+    description: Use every kill sound, also the locked ones
+  ffa.killsounds.vip:
+    default: op
+    description: Use the kill sounds that are set to this rank permission by default
+  ffa.quests:
+    default: true
+    description: Permission to use /quests
+  ffa.quests.admin:
+    default: op
+    description: Quest admin panel (/quests admin, /quests reroll)
+  ffa.daily:
+    default: true
+    description: Permission to use /daily
+  ffa.daily.admin:
+    default: op
+    description: Daily rewards admin panel (/daily admin)
+  ffa.advent:
+    default: true
+    description: Permission to use /advent
+  ffa.advent.admin:
+    default: op
+    description: Advent calendar admin panel (/advent admin)
+  ffa.achievements:
+    default: true
+    description: Permission to use /achievements
+  ffa.achievements.admin:
+    default: op
+    description: Achievement admin panel, /achievements grant|reset
+  ffa.guildwar:
+    default: true
+    description: Permission to use /guildwar (starting a war also needs to be a guild leader/officer)
+  ffa.guildwar.admin:
+    default: op
+    description: Guild war admin panel, /guildwar stop
+  ffa.boards.admin:
+    default: op
+    description: Create and edit the leaderboard holograms (/boards)
+  ffa.rewards:
+    default: true
+    description: Permission to use /rewards

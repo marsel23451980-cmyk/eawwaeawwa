@@ -1,0 +1,159 @@
+# ============================================================
+#  Player settings (the book in hotbar slot 9 / /settings)
+#  Easiest way to change everything: /settingsadmin (in-game editor).
+#  NOTE: saving from the in-game editor rewrites this file (comments are lost).
+#  If you edit this file by hand, apply it with the "Reload" button in
+#  /settingsadmin or with /ffa reload.
+# ============================================================
+#
+# Slots in the menu are numbered 1-27 (1 = top left, 27 = bottom right).
+# Row 2 is slots 10-18, so 11, 13, 15, 17 are the 2nd, 4th, 6th and 8th
+# slot of the middle row.
+# Empty slots are filled with the filler item.
+
+menu:
+  title: '&8Settings'
+  filler: WHITE_STAINED_GLASS_PANE
+
+# The enchanted book that opens the menu. slot = hotbar slot 1-9 (9 = far right)
+book:
+  enabled: true
+  slot: 9
+  material: ENCHANTED_BOOK
+  name: '&d&lSettings &7(Right click)'
+  lore:
+    - ''
+    - '&7Right click to open your settings.'
+
+# Hotbar slots (1-9, 0 = hidden) of the lobby items. The settings book slot is book.slot above.
+# Only admins can change these (/settingsadmin -> Hotbar defaults).
+hotbar:
+  sword:
+    slot: 1
+  battlepass:
+    slot: 5
+  feather:
+    slot: 3
+  cosmetics:
+    slot: 7
+
+# The sword in the hotbar while a player is in the spawn. Click (left or right) opens the
+# FFA menu: the "Spawn selector" with all the arenas.
+sword:
+  material: DIAMOND_SWORD
+  name: '&a&lFFA Menu &7(Click)'
+  lore:
+    - ''
+    - '&7Click to choose an arena and join the FFA.'
+
+# The compass that opens the cosmetics menu (/cosmetic: trims, tags, animations).
+# It is always in the hotbar while a player is in the spawn.
+compass:
+  material: COMPASS
+  name: '&b&lCosmetics &7(Right click)'
+  lore:
+    - ''
+    - '&7Trims, tags, kill animations and chat color.'
+
+# Setting types: PING, PRIVATE_MESSAGES, TIME, KILL_MESSAGES, HOTBAR (built-in behaviour) and CUSTOM.
+# CUSTOM settings only store the choice. Read it with %ffa_setting_<id>% (PlaceholderAPI)
+# and/or run console commands when an option is picked (option "commands", {player} = name).
+# Option ids of the built-in types must not be changed (names/icons can).
+settings:
+  ping:
+    type: PING
+    enabled: true
+    slot: 11
+    permission: ''
+    material: CLOCK
+    name: '&b&lPlayer ping'
+    lore:
+      - '&7Show the ping of other players'
+      - '&7above their nickname.'
+      - ''
+      - '&7Current: {value}'
+    default: hidden
+    options:
+      - id: hidden
+        display: '&cHidden'
+        material: GRAY_DYE
+        commands: []
+      - id: shown
+        display: '&aShown'
+        material: LIME_DYE
+        commands: []
+  private_messages:
+    type: PRIVATE_MESSAGES
+    enabled: true
+    slot: 13
+    permission: ''
+    material: WRITABLE_BOOK
+    name: '&e&lPrivate messages'
+    lore:
+      - '&7Allow other players to write you'
+      - '&7with /msg, /tell, /w ...'
+      - ''
+      - '&7Current: {value}'
+    default: allowed
+    options:
+      - id: allowed
+        display: '&aAllowed'
+        material: WRITABLE_BOOK
+        commands: []
+      - id: blocked
+        display: '&cBlocked'
+        material: BARRIER
+        commands: []
+  time:
+    type: TIME
+    enabled: true
+    slot: 15
+    permission: ''
+    material: DAYLIGHT_DETECTOR
+    name: '&6&lPersonal time'
+    lore:
+      - '&7Choose day or night just for you.'
+      - '&7Other players are not affected.'
+      - ''
+      - '&7Current: {value}'
+    default: server
+    options:
+      - id: server
+        display: '&7Server time'
+        material: DAYLIGHT_DETECTOR
+        commands: []
+      - id: day
+        display: '&eDay'
+        material: SUNFLOWER
+        commands: []
+      - id: night
+        display: '&9Night'
+        material: BLACK_DYE
+        commands: []
+  kill_messages:
+    type: KILL_MESSAGES
+    enabled: true
+    slot: 17
+    permission: ''
+    material: SKELETON_SKULL
+    name: '&c&lKill message visibility'
+    lore:
+      - '&7Which kill messages you see in chat.'
+      - '&7All = everyone, Only mine = kills and'
+      - '&7deaths you are part of, None = hidden.'
+      - ''
+      - '&7Current: {value}'
+    default: all
+    options:
+      - id: all
+        display: '&aAll'
+        material: SKELETON_SKULL
+        commands: []
+      - id: self
+        display: '&eOnly mine'
+        material: IRON_SWORD
+        commands: []
+      - id: none
+        display: '&cNone'
+        material: BARRIER
+        commands: []

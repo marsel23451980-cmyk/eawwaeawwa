@@ -1,0 +1,85 @@
+{
+  "name": "Beast",
+  "gui_item": {
+    "material": "DIAMOND_SWORD",
+    "displayname": "&b&lBeast Kit",
+    "lore": [
+      "Click to spawn with Beast Kit"
+    ]
+  },
+  "items": [
+    {
+      "slot": 0,
+      "material": "DIAMOND_SWORD",
+      "amount": 1,
+      "enchantments": []
+    },
+    {
+      "slot": 36,
+      "material": "DIAMOND_BOOTS",
+      "amount": 1,
+      "enchantments": [
+        {
+          "name": "PROTECTION_ENVIRONMENTAL",
+          "level": 3
+        },
+        {
+          "name": "DURABILITY",
+          "level": 10
+        }
+      ]
+    },
+    {
+      "slot": 37,
+      "material": "DIAMOND_LEGGINGS",
+      "amount": 1,
+      "enchantments": [
+        {
+          "name": "PROTECTION_ENVIRONMENTAL",
+          "level": 3
+        },
+        {
+          "name": "DURABILITY",
+          "level": 10
+        }
+      ]
+    },
+    {
+      "slot": 38,
+      "material": "DIAMOND_CHESTPLATE",
+      "amount": 1,
+      "enchantments": [
+        {
+          "name": "PROTECTION_ENVIRONMENTAL",
+          "level": 3
+        },
+        {
+          "name": "DURABILITY",
+          "level": 10
+        }
+      ]
+    },
+    {
+      "slot": 39,
+      "material": "DIAMOND_HELMET",
+      "amount": 1,
+      "enchantments": [
+        {
+          "name": "PROTECTION_ENVIRONMENTAL",
+          "level": 3
+        },
+        {
+          "name": "DURABILITY",
+          "level": 10
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "type": "NIGHT_VISION",
+      "duration": 1000000,
+      "amplifier": 255
+    }
+  ]
+}

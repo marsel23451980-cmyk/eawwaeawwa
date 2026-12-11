@@ -1,0 +1,73 @@
+# ============================================================
+#  Spawn selector GUI (opened by the kit NPCs / armorstands)
+#  Apply changes with /ffa reload
+# ============================================================
+#
+# Colors: &-codes (&b, &l, ...) are supported everywhere.
+# Placeholders in names / lore:
+#   {name}     - the spawn's name (the one you gave in /ffa savespawn)
+#   {players}  - how many players are at that spawn right now (alias: {nearby})
+#   {permission} - the spawn's permission (empty if none)
+
+# Inventory title
+title: '&8Spawn selector'
+
+# Number of rows: 1-6 (3 rows = 27 slots, like the screenshot)
+rows: 3
+
+# How often (in ticks, 20 = 1s) an OPEN menu refreshes the player counts. Minimum 10.
+update_interval_ticks: 40
+
+# true = players hidden from the viewer (vanish) are not counted
+count_visible_players_only: true
+
+# Hide attribute/enchant/etc. tooltip lines on the items (recommended)
+hide_item_flags: true
+
+# Fill the empty slots with a decorative item
+filler:
+  enabled: false
+  material: GRAY_STAINED_GLASS_PANE
+  name: ' '
+
+# Look of every spawn item, unless the spawn overrides it below
+default_item:
+  name: '&b&l{name}'
+  glow: false
+  lore:
+    - '&7Players: &b{players}'
+    - ''
+    - '&7Click to warp to &b{name}'
+
+# Added to the lore of spawns the player has no permission for
+# (only visible if guis.show_unallowed_spawns is true in config.yml)
+locked_lore:
+  - ''
+  - '&cYou do not have access to this spawn'
+
+# ------------------------------------------------------------
+# Spawns: key = spawn name (/ffa savespawn <name>)
+# /ffa savespawn adds a new entry here automatically (first free slot).
+# Slots go 0-26 for 3 rows, left to right, top to bottom:
+#   0  1  2  3  4  5  6  7  8
+#   9 10 11 12 13 14 15 16 17
+#  18 19 20 21 22 23 24 25 26
+#
+# Every option below is optional:
+#   slot:              inventory slot (-1 or missing = first free slot)
+#   material:          item type (e.g. GRASS_BLOCK, DIAMOND, HONEYCOMB_BLOCK)
+#   name:              custom display name
+#   lore:              custom lore (list)
+#   glow:              enchant glint on/off
+#   custom_model_data: resource pack model number
+#   amount:            stack size 1-64
+# ------------------------------------------------------------
+spawns: {}
+#  center:
+#    slot: 13
+#    material: GRASS_BLOCK
+#    name: '&b&lCenter'
+#    lore:
+#      - '&7Players: &b{players}'
+#      - ''
+#      - '&7Click to warp to &bCenter'

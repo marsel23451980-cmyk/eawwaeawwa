@@ -1,0 +1,198 @@
+package me.pafias.pffa.services;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import lombok.Getter;
+import me.pafias.pffa.objects.Spawn;
+import me.pafias.pffa.objects.User;
+import me.pafias.pffa.pFFA;
+import me.pafias.pffa.util.Serializer;
+import me.pafias.putils.CC;
+import me.pafias.putils.Tasks;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
+import java.io.*;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.logging.Level;
+
+public class SpawnManager {
+
+    private final pFFA plugin;
+
+    public SpawnManager(pFFA plugin) {
+        this.plugin = plugin;
+        spawns = new LinkedHashMap<>();
+        menuConfig = new SpawnMenuConfig(plugin);
+        loadSpawns();
+
+        showUnallowedSpawns = plugin.getConfig().getBoolean("guis.show_unallowed_spawns", false);
+
+        // Nearby players update task
+        final Predicate<Player> predicate = p -> {
+            final User user = plugin.getSM().getUserManager().getUser(p);
+            return user != null && !user.isInSpawn();
+        };
+        Tasks.runRepeatingSync(60, 60, () -> {
+            for (final Spawn spawn : spawns.values())
+                spawn.setNearbyPlayers(spawn.getLocation().getNearbyPlayers(spawn.getPlayerDetectionRadius(), predicate));
+        });
+    }
+
+    private final boolean showUnallowedSpawns;
+
+    @Getter
+    private final LinkedHashMap<String, Spawn> spawns;
+
+    /** Layout/look of the spawn selector GUI (spawn_menu.yml). */
+    @Getter
+    private final SpawnMenuConfig menuConfig;
+
+    /** spawn name (lowercase) -> the json file it was loaded from */
+    private final Map<String, File> spawnFiles = new HashMap<>();
+
+    /**
+     * Get all spawns that the player has permission to.
+     *
+     * @param player The player to check permissions for. If null, all spawns are returned.
+     * @return A map of spawn names to Spawn objects, filtered by permission.
+     */
+    public Map<String, Spawn> getSpawns(@Nullable Player player) {
+        if (player == null || showUnallowedSpawns)
+            return spawns;
+
+        Map<String, Spawn> spawnsMap = new HashMap<>(spawns.size());
+        for (Map.Entry<String, Spawn> entry : spawns.entrySet()) {
+            final Spawn spawn = entry.getValue();
+            if (!spawn.hasPermission() || player.hasPermission(spawn.getPermission()))
+                spawnsMap.put(entry.getKey(), spawn);
+        }
+        return spawnsMap;
+    }
+
+    public boolean exists(String name) {
+        final String nameLower = name.toLowerCase();
+        if (spawns.containsKey(nameLower))
+            return true;
+        for (String spawnName : spawns.keySet()) {
+            if (nameLower.contains(spawnName.toLowerCase()))
+                return true;
+        }
+        return false;
+    }
+
+    public Spawn getSpawn(String name) {
+        final String nameLower = name.toLowerCase();
+        Spawn spawn = spawns.get(nameLower);
+        if (spawn == null)
+            for (Map.Entry<String, Spawn> entry : spawns.entrySet()) {
+                if (nameLower.contains(entry.getKey().toLowerCase()))
+                    spawn = entry.getValue();
+            }
+        return spawn;
+    }
+
+    public Spawn getDefaultSpawn() {
+        return spawns.isEmpty() ? null : spawns.values().iterator().next();
+    }
+
+    /**
+     * @return false if a spawn with that name already exists (nothing is saved then)
+     */
+    public boolean saveNewSpawn(Player player, String name, String permission) throws IOException {
+        if (exists(name)) return false;
+        File file = new File(plugin.getDataFolder() + "/spawns", name + ".json");
+        if (file.exists()) return false;
+        file.createNewFile();
+        JsonObject json = new JsonObject();
+        json.addProperty("name", name);
+        if (permission != null && !permission.isEmpty())
+            json.addProperty("permission", permission);
+        json.add("gui_item", Serializer.guiItemToJson(player.getInventory().getItemInMainHand()));
+        json.add("location", Serializer.locationToJson(player.getLocation()));
+        FileWriter writer = new FileWriter(file);
+        writer.write(json.toString());
+        writer.close();
+        final Spawn spawn = loadSpawn(file);
+        if (spawn != null)
+            menuConfig.addEntry(name, player.getInventory().getItemInMainHand().getType());
+        return spawn != null;
+    }
+
+    /**
+     * Deletes a spawn: removes it from memory, deletes its json file and its entry in spawn_menu.yml.
+     *
+     * @return false if no spawn with exactly that name exists
+     */
+    public boolean deleteSpawn(String name) {
+        final String key = name.toLowerCase();
+        final Spawn spawn = spawns.remove(key);
+        if (spawn == null) return false;
+
+        final File file = spawnFiles.remove(key);
+        if (file != null && file.exists() && !file.delete())
+            plugin.getLogger().warning("Could not delete spawn file " + file.getName());
+
+        menuConfig.removeEntry(spawn.getName());
+
+        // Don't keep sending players to a spawn that no longer exists (quick respawn etc.)
+        for (final Player p : plugin.getServer().getOnlinePlayers()) {
+            final User user = plugin.getSM().getUserManager().getUser(p);
+            if (user != null && user.getLastSpawn() == spawn)
+                user.setLastSpawn(null);
+        }
+        return true;
+    }
+
+    public Spawn loadSpawn(File file) {
+        try {
+            String jsonText = readAll(new FileReader(file));
+            JsonObject json = JsonParser.parseString(jsonText).getAsJsonObject();
+            String name = json.get("name").getAsString();
+            String permission = json.has("permission") ?
+                    json.get("permission").getAsString() : null;
+            ItemStack gui_item = Serializer.jsonToGuiItem(json.get("gui_item").getAsJsonObject());
+            Location location = Serializer.jsonToLocation(json.get("location").getAsJsonObject());
+            double playerDetectionRadius = json.has("player_detection_radius") ?
+                    json.get("player_detection_radius").getAsDouble() : 20;
+            Spawn spawn = new Spawn(name, permission, gui_item, location, playerDetectionRadius, new HashSet<>());
+            spawns.put(name.toLowerCase(), spawn);
+            spawnFiles.put(name.toLowerCase(), file);
+            return spawn;
+        } catch (IOException ex) {
+            me.pafias.pffa.pFFA.get().getLogger().log(java.util.logging.Level.SEVERE, "Unexpected error", ex);
+            plugin.getServer().getLogger().log(Level.WARNING, "");
+            plugin.getServer().getLogger().log(Level.WARNING, CC.t("&cUnable to parse spawn json. Read stacktrace above."));
+            plugin.getServer().getLogger().log(Level.WARNING, "");
+            return null;
+        }
+    }
+
+    public void loadSpawns() {
+        spawns.clear();
+        spawnFiles.clear();
+        File dir = new File(plugin.getDataFolder() + "/spawns");
+        if (!dir.exists())
+            dir.mkdirs();
+        File[] files = dir.listFiles();
+        if (files.length == 0) return;
+        Arrays.sort(files);
+        for (File file : files) {
+            if (!file.isDirectory())
+                loadSpawn(file);
+        }
+    }
+
+    private static String readAll(Reader rd) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        int cp;
+        while ((cp = rd.read()) != -1) {
+            sb.append((char) cp);
+        }
+        return sb.toString();
+    }
+
+}

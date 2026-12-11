@@ -1,0 +1,372 @@
+# Do not change the config version
+config_version: '1.0'
+
+# Auto-updating has been removed from this build (it downloaded a jar from the internet
+# and shut the server down). This option is ignored and kept only for compatibility.
+auto_update: false
+
+# Hide the "<player> joined the game" / "<player> left the game" chat messages
+hide_join_quit_messages: true
+
+database:
+  # Available options: 'file', 'mongo', 'mysql'
+  type: 'file'
+  mongo:
+    host: 'localhost'
+    port: 27017
+    database: 'minecraft'
+    collection: 'ffa'
+    username: 'root'
+    password: ''
+    options: '?authSource=minecraft'
+  mysql:
+    setup_on_start: true
+    host: '127.0.0.1'
+    port: 3306
+    database: 'minecraft'
+    username: 'root'
+    password: ''
+    ssl: false
+
+# The interval in minutes to save the player data to the database
+data_save_interval_minutes: 5
+
+# The ffa worlds in which the plugin should allow/deny certain actions
+ffa_worlds:
+  - world
+
+# Various settings to do with (players) interacting with the world
+world_protection:
+  bypass_with_gm_creative: true
+  prevent_sign_edits: true
+  prevent_doors: false
+  prevent_gates: false
+  prevent_buttons: true
+  prevent_itemframes: true
+  prevent_soil_dry: true
+  prevent_pressure_plates: false
+  prevent_juke_box: true
+  prevent_chests: false
+  prevent_vehicles: true
+  prevent_dispenser: true
+  prevent_dropper: true
+  prevent_shelf: true
+  prevent_custom:
+    - REPEATER
+
+guis:
+  show_unallowed_spawns: false
+  show_unallowed_kits: false
+
+prevent_different_kit_pvp: false
+
+# This will bounce the players back if they try standing afk in an armorstand
+prevent_players_blocking_armorstands: true
+
+# This will delete the shot arrows after they've landed somewhere
+clean_arrows: true
+
+death:
+  heal_killer: true # Whether to heal the killer when they kill someone
+  killstreak_broadcasts:
+    enabled: true
+    # Here you can specify at what amount of kills the messages will be triggered at, and what those messages will be.
+    data:
+      25:
+        - "&b%s &7has reached a kill streak of 25 kills!"
+      50:
+        - ''
+        - "&b%s &eis on fire with a kill streak of 50 kills!"
+        - ''
+      100:
+        - ''
+        - "&b&l%s is absolutely dominating with a kill streak of 100 kills!"
+        - ''
+  quick_respawn:
+    enabled: true
+    # The permission required to receive and use the quick respawn feature/item
+    # Players have the 'ffa.quickrespawn' permission set to true by default
+    permission: 'ffa.quickrespawn'
+    # Both left and right click respawn the player with their last chosen kit and spawn
+    # (single_action is no longer used)
+    single_action: false
+    item:
+      material: 'FEATHER'
+      name: '&bQuick Respawn &7&o(Check lore for info)'
+      # Remember to change the lore for the right-click if you changed single_action
+      lore:
+        - ''
+        - '&7Left or right click to respawn with &l&nlast chosen&r &7kit & spawn'
+        - ''
+
+commands:
+  override_spawn_command: true
+  override_stats_command: true
+  override_kill_command: true
+  override_spectate_command: true
+  override_leaderboard_command: true
+  override_compare_command: true
+  kill_command_cooldown: 5
+
+# This will make players get a little velocity boost when they step on a pressure plate
+# This only happens with pressure plates within the lobby/spawn area
+interactive_pressureplates: true
+
+# Server address shown in the action bar of EVERY player, ALL the time (lobby, arenas, duels, combat...)
+# with an animated gradient. While this is enabled, combatlog.display.action_bar is ignored.
+branding:
+  enabled: true
+  text: 'eu.ffa.gg'
+  prefix: '✦ '
+  suffix: ' ✦'
+  small_caps: true     # eu.ffa.gg -> ᴇᴜ.ꜰꜰᴀ.ɢɢ (works without a resource pack)
+  bold: true
+  # Optional font. Empty = default. Vanilla: minecraft:uniform, minecraft:alt, minecraft:illageralt
+  # or a custom font from your resource pack, e.g. 'ffa:brand'
+  font: ''
+  # Gradient colors (hex), the animation loops through them
+  colors:
+    - '#00C6FF'
+    - '#7F5AF0'
+    - '#FF4FD8'
+    - '#00FFA3'
+  speed: 0.06          # animation speed (how far the gradient moves per update)
+  interval_ticks: 2    # how often the action bar is refreshed (2 ticks = smooth animation)
+  worlds: []           # empty = every world; or a list of world names
+
+# Set any of the combatlog messages to empty to disable them and/or that feature
+combatlog:
+  enabled: true
+  duration: 10
+  logout_broadcast: '&b%s &clogged out while in combat!'
+  display:
+    action_bar: ''   # ignored while branding.enabled is true
+    exp_bar: true
+    level: true
+  attacker_message: '&aYou attacked &b%s&c. Do not log out'
+  victim_message: '&cYou got attacked by &b%s&c. Do not log out'
+
+# Config options related to the lobby/spawn
+# The detection mode can be 'ycoord' or 'bounds' or something else for a more automatic detection.
+# The latter barely works so i suggest using either ycoord or bounds.
+# Use y coord if your lobby/spawn is above the map.
+# Use bounds if otherwise, and manually specify the square bounds.
+# Use none if you want to disable the lobby/spawn detection.
+lobby:
+  detection_mode: ycoord
+  spawn:
+    world: 'world'
+    x: 50.5
+    y: 70.5
+    z: 50.5
+    yaw: 0.0
+    pitch: 0.0
+  x_bounds: '40.0,60.0' # x-min, x-max
+  y_bounds: '60.0,80.0' # y-min, y-max
+  z_bounds: '40.0,60.0' # z-min, z-max
+  h_radius: 20 # horizontal distance between the center of the lobby/spawn to the edge
+  v_radius: 6 # vertical distance from the spawn point to the top of the lobby/spawn
+  # The lobby hotbar items (FFA menu sword, cosmetics compass, battle pass totem, settings book) exist ONLY
+  # while a player is within this many blocks (3D distance) of the lobby spawn above. Outside of it (= on the
+  # arenas) they are removed at once and never come back until the player is back near the lobby.
+  items_radius: 100
+
+# Duels: first to N round wins. Commands: /ft3 /ft5 /ft10 /ft15 /ft20 /ft50
+# Usage: /ftN <player> -> /ftN accept | deny | leave   (accept/deny/leave work with any of them)
+# These settings are shared by all of them; only rounds_to_win applies to /ft10 alone
+# (the other commands have a fixed number of rounds).
+# All duels use a single kit: the one named below, or the default (first) kit when empty
+ft10:
+  rounds_to_win: 10
+  kit: ''
+  # Both players must be at most this many blocks from each other to start a duel
+  max_distance: 10.0
+  # Distance (blocks) between the two players at the start of every round, i.e. after every kill
+  start_distance: 8.0
+  # How long (ticks) the loser of a round is in spectator mode (gm3) before the next round / the end (40 = 2 seconds)
+  death_delay_ticks: 40
+  request_timeout_seconds: 30
+  # Players in a duel only receive chat messages from their opponent
+  isolate_chat: true
+  # Everybody else can see (watch) the players who are fighting a duel.
+  # They still cannot interfere: no damage, no chat. Duelists don't see the watchers.
+  visible_to_others: true
+  # Commands (without the slash) that duelists are still allowed to use
+  # (/ft3 /ft5 /ft10 /ft15 /ft20 /ft50 are always allowed)
+  allowed_commands:
+    - stats
+    - leaderboard
+    - lb
+    - compare
+    - msg
+    - tell
+    - w
+    - r
+    - reply
+
+# /tags: chat tags / titles. Create them in game with /tags create <id> <display>
+tags:
+  # Put the equipped tag in front of the chat format.
+  # false = tags are NOT shown in chat, only in the TAB plugin via %ffa_tag%.
+  chat_prefix: false
+
+# XP: every kill / death gives XP (also the kills and deaths of /ft duels). Nobody is told about it in chat:
+# it is shown only through the %ffa_xp% placeholder (TAB scoreboard). Needed to create a guild, see guilds.create_min_xp
+xp:
+  per_kill: 10
+  per_death: 5
+
+# /guilds: guilds (clans). Players create them in game: /guilds create <name> <tag>
+guilds:
+  enabled: true
+  # XP a player needs to create a guild (/guilds create). Placeholders: %ffa_xp%, %ffa_xp_needed%
+  create_min_xp: 1000
+  max_members: 15
+  name_min_length: 3
+  name_max_length: 16
+  tag_min_length: 2
+  tag_max_length: 5
+  description_max_length: 64
+  # One of the 16 chat colours: a name ('aqua') or a code ('b')
+  default_color: 'b'
+  invite_timeout_seconds: 60
+  # Tell the guild when a member joins / leaves the server
+  notify_join_quit: true
+  # Put the guild tag in front of the chat format.
+  # false = guild tag is NOT shown in chat, only next to the nick via TAB (%ffa_guild_tag%).
+  chat_prefix: false
+  # How the tag looks. {color} = the guild colour, {tag} = the tag text
+  tag_format: '&8[{color}{tag}&8]&r'
+  # Format of the guild chat (/gc and /guilds chat). {guild} {tag} {player} {message}
+  chat_format: '&2[Guild] &a{player}&7: &f{message}'
+  # Names / tags that contain one of these words are not allowed
+  blocked_names:
+    - admin
+    - owner
+    - staff
+    - moderator
+    - server
+    - fuck
+    - nigg
+  # How many guilds /guilds top shows
+  top_size: 10
+  # kills/deaths are flushed to guilds.yml this often (structural changes are saved instantly)
+  save_interval_seconds: 120
+
+# /chatcolor: players choose the colour of their chat messages
+chatcolor:
+  enabled: true
+  # Every colour is locked: players get them from cases, /chatcolor give or the battle pass
+  # (or with the permission ffa.chatcolor.<name>, e.g. ffa.chatcolor.gold).
+  # Hex colours need ffa.chatcolor.hex, bold / italic need ffa.chatcolor.format
+  permission_required: []
+
+# /animations: kill animations. The animation the KILLER picked is played where the victim died.
+# No resource pack needed. Every animation lasts at most 3 seconds (hard limit).
+# Page 1 of the menu: particle animations. Page 2: BLOCK animations (no particles, made of temporary blocks).
+# Page 3: SWORD animations (giant swords + particles, flat cracks in the ground, nothing in the way).
+# Block animations are only for operators (permission ffa.animations.blocks, default: op). Later you can give
+# ffa.animations.blocks to a donator rank (all of them) or ffa.animations.<id> (one of them), e.g. ffa.animations.rubik
+# Admins (ffa.animations.admin) can delete an animation FOR GOOD: Shift+RMB in the /animations menu or
+# /animations delete <id>, always with a confirmation. It can NOT be undone: the animation is removed from every
+# player and from the lists below, and its id is written to animations.yml so it is never loaded again.
+animations:
+  enabled: true
+  # Animation id given to players who never chose one ('' = nothing). Players can always remove it with /animations remove
+  default: ''
+  # true = everybody nearby sees it, false = only the killer and the victim
+  show_to_all: true
+  # false = particles only, no sounds
+  sounds: true
+  # The DEFAULT kill animation (the body of the victim falls over + vanilla death sound). Played for every kill of a
+  # player who has no animation of his own, and ALWAYS in /ft3 /ft5 /ft10 ... duels (custom animations are never used there)
+  default_death_body: true
+  # How long (ticks) the body stays in normal FFA kills
+  death_body_ticks: 40
+  # Max number of animations running at the same time on the server (protects against lag)
+  max_concurrent: 8
+  # Max number of BLOCK and SWORD animations (menu pages 2 and 3, they spawn temporary entities) running at the same time
+  max_concurrent_blocks: 3
+  # Seconds between two previews (RMB in the menu / /animations preview <id>)
+  preview_cooldown_seconds: 4
+  # Animation ids that are switched off completely (hidden from the menu, never played). Applied after /ffa reload
+  disabled: []
+  # Animation ids that need the permission ffa.animations.<id> (or ffa.animations.*)
+  permission_required: []
+
+# /ma: media arena. Set the spawn in game with /ma setspawn (permission ffa.ma.admin)
+# /ma and /ma invite <player> need ffa.ma; invited players only need to accept.
+media_arena:
+  invite_timeout_seconds: 60
+
+# /ca: donator arena (works like /ma). Set the spawn in game with /ca setspawn (permission ffa.ca.admin)
+# /ca and /ca invite <player> need ffa.ca (give it to your donator ranks); invited players only need to accept.
+donator_arena:
+  invite_timeout_seconds: 60
+
+# Level system used by the %ffa_level%, %ffa_level_progress% and %ffa_level_next_kills% placeholders
+# /cases: cosmetic cases (trims, tags, chat colours, kill animations as rewards).
+# Cases are made and edited in game (/cases admin) and stored in cases.yml; what players hold is in case_balances.yml.
+cases:
+  # Weight a reward gets when it is added to a case in the editor (chance = weight / sum of all weights)
+  default_weight: 10
+  # Cases are opened at Ender Chests: look at one and run /cases createchest <case>.
+  # The chest then opens that case, and the case name hangs above it. Players click the chest in the menu
+  # to open the case (they need a key = a copy of the case, see /cases give).
+  # Particles above the case chests
+  chest_particles: true
+  # true = players can also open cases with /cases (operators always can)
+  allow_command_open: false
+  # Title of the case screen. %case% = the case name. With a resource pack you can put the unicode glyph of your
+  # custom background in front (e.g. gui_title: "&f\uE001&8%case%", with double quotes) so the screen looks like a real crate GUI.
+  gui_title: '&8%case%'
+
+# level = floor(sqrt(kills / kills-factor)) + 1
+levels:
+  kills-factor: 25
+
+# /disguise: random nickname (never joined this server, no premium account has it) + random skin.
+# The real name is hidden everywhere: tab, name tag, chat, /msg, plugin messages. Needs packetevents (1.20.2+).
+disguise:
+  enabled: true
+  cooldown_seconds: 5
+  # Print "real name (as fake name): message" in the console, so staff can still moderate
+  log_real_name_to_console: true
+  # Also write chat, /msg and every /disguise to plugins/pFFA/disguise.log (chat of disguised players cannot be reported in the client)
+  log_to_file: true
+  # Players with ffa.disguise.see get nothing hidden: they see every real name (hover the nickname in chat). false = they see the fakes too
+  staff_see_real: true
+  # A nickname is only handed out when the Mojang API says "no such account" (404). If it answers 429 / 5xx or is
+  # unreachable, /disguise says "try again" and pauses for a while. false = accept a never-seen name anyway.
+  require_mojang_check: true
+  # Generated nicknames that contain one of these words (lower case, any part of the name) are never used
+  name_blacklist: [ ]
+  # true = disguised players are not listed in /ffa leaderboard (their stats would give away who they are)
+  hide_from_leaderboard: false
+  # No /disguise, /undisguise or nickname change while in combat or in a duel (changing makes the player vanish for a moment)
+  block_in_combat: true
+  # Max successful nickname changes per player per hour (0 = unlimited). ffa.disguise.bypass ignores it
+  max_changes_per_hour: 20
+  # Nicknames that Mojang already confirmed as free are kept ready: /disguise is instant and works during a Mojang outage (0 = off)
+  name_pool_size: 10
+  # The player's /chatcolor colour still applies to their chat messages while disguised (never a rank / tag / guild prefix)
+  keep_chat_color: true
+  # The same nickname and skin come back when the player rejoins (stored in disguise_saved.yml). ffa.disguise.auto always gets a new one
+  remember: false
+  # Skins: mixed = the skin_sources below + sometimes a default Steve / Alex, list = only skin_sources, default = always Steve / Alex
+  skin_mode: mixed
+  # The skin of every player who joins becomes one more random skin (up to max_learned_skins). Off by default: a player may
+  # recognise their own skin on somebody else
+  learn_player_skins: false
+  max_learned_skins: 40
+  # Premium usernames (or UUIDs) whose skins are used as random skins. Fetched from Mojang, retried when that fails
+  # and cached in plugins/pFFA/disguise_skins.yml, so they also work when Mojang is down at startup.
+  # Add as many as you like: the more there are, the less often two disguised players look the same.
+  # If none can be loaded, disguised players get a random default (Steve/Alex...) skin.
+  skin_sources:
+    - Notch
+    - jeb_
+    - Dinnerbone
+    - Grumm
+    - Searge
+    - TheMogMiner
